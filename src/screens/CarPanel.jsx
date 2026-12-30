@@ -152,43 +152,43 @@ export default function CarPanel() {
   }
 
   return (
-    <div className="w-full max-w-[540px] rounded-[28px] border border-[#CBD5E1] bg-[#F8FAFC] p-5 sm:p-7 text-[#0B1D3A] shadow-[0_24px_60px_rgba(11,29,58,0.14)] flex flex-col gap-5">
+    <div className="w-full max-w-[540px] min-h-screen sm:min-h-0 sm:rounded-[28px] sm:border sm:border-[#CBD5E1] bg-[#F8FAFC] p-3.5 sm:p-7 text-[#0B1D3A] shadow-[0_24px_60px_rgba(11,29,58,0.14)] flex flex-col gap-4 sm:gap-5">
       {/* Top Identity Row */}
-      <header className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] bg-[#0B1D3A] text-[#38BDF8] shadow-sm">
-            <LiftDoorsEmblem className="h-[22px] w-[22px]" />
+      <header className="flex items-center justify-between gap-2 min-w-0">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+          <div className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-[12px] bg-[#0B1D3A] text-[#38BDF8] shadow-sm">
+            <LiftDoorsEmblem className="h-5 w-5 sm:h-[22px] sm:w-[22px]" />
           </div>
-          <div>
-            <div className="text-[16px] font-bold leading-6 tracking-[3px] text-[#0B1D3A]">
+          <div className="min-w-0">
+            <div className="text-[14px] sm:text-[16px] font-bold leading-5 sm:leading-6 tracking-[2px] sm:tracking-[3px] text-[#0B1D3A]">
               ATRIUM
             </div>
-            <div className="text-[12px] font-semibold leading-4 tracking-[1.4px] text-[#64748B]">
+            <div className="text-[10px] sm:text-[12px] font-semibold leading-4 tracking-[1px] sm:tracking-[1.4px] text-[#64748B]">
               INSIDE LIFT
             </div>
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
-          <div className="text-right">
-            <div className="text-[11px] font-semibold leading-4 tracking-[1.4px] text-[#64748B]">
-              PASSENGER LIFT
+        <div className="flex items-center gap-2 shrink-0">
+          <div className="hidden xs:block text-right">
+            <div className="text-[10px] sm:text-[11px] font-semibold leading-4 tracking-[1.2px] text-[#64748B]">
+              LIFT
             </div>
-            <div className="text-[15px] font-semibold leading-6 text-[#0B1D3A]">Lift 01</div>
+            <div className="text-[13px] sm:text-[15px] font-semibold leading-5 text-[#0B1D3A]">Lift 01</div>
           </div>
 
           {isOverloaded ? (
             <button
               type="button"
               onClick={reduceOverload}
-              className="flex items-center gap-2 rounded-[14px] border border-[#FCA5A5] bg-[#FEF2F2] px-3 py-2 text-left transition hover:bg-[#FEE2E2]"
+              className="flex items-center gap-1.5 rounded-[12px] border border-[#FCA5A5] bg-[#FEF2F2] px-2.5 py-1.5 text-left transition hover:bg-[#FEE2E2]"
             >
-              <Bell className="h-4 w-4 text-[#DC2626] shrink-0" />
+              <Bell className="h-3.5 w-3.5 text-[#DC2626] shrink-0" />
               <div>
-                <div className="text-[13px] font-semibold text-[#991B1B] leading-tight">
+                <div className="text-[11px] sm:text-[13px] font-semibold text-[#991B1B] leading-tight">
                   Reduce load
                 </div>
-                <div className="text-[11px] text-[#B91C1C] leading-tight">
+                <div className="text-[10px] text-[#B91C1C] leading-tight hidden sm:block">
                   Simulate exiting
                 </div>
               </div>
@@ -200,10 +200,10 @@ export default function CarPanel() {
                 type="button"
                 onClick={stepOutToHall}
                 title="Exit lift onto current floor landing"
-                className="flex items-center gap-1.5 rounded-[12px] border border-[#CBD5E1] bg-white px-3 py-2 text-[12px] font-semibold text-[#0284C7] hover:border-[#0284C7] shadow-xs transition"
+                className="flex items-center gap-1 rounded-[12px] border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-[11px] sm:text-[12px] font-semibold text-[#0284C7] hover:border-[#0284C7] shadow-xs transition"
               >
                 <LogOut className="h-3.5 w-3.5" />
-                <span>Exit to Hall</span>
+                <span>Exit Hall</span>
               </button>
             )
           )}
@@ -211,31 +211,31 @@ export default function CarPanel() {
       </header>
 
       {/* Car Status Card */}
-      <section className="rounded-[24px] border border-[#E2E8F0] bg-white p-5 shadow-[0_8px_22px_rgba(11,29,58,0.06)] flex flex-col gap-3.5">
-        <div className="flex items-center justify-between gap-4">
-          <div>
-            <div className="text-[12px] font-semibold tracking-[1.4px] text-[#64748B]">
+      <section className="rounded-[22px] sm:rounded-[24px] border border-[#E2E8F0] bg-white p-4 sm:p-5 shadow-[0_8px_22px_rgba(11,29,58,0.06)] flex flex-col gap-3 sm:gap-3.5">
+        <div className="flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <div className="text-[10px] sm:text-[12px] font-semibold tracking-[1.2px] sm:tracking-[1.4px] text-[#64748B]">
               CURRENT FLOOR
             </div>
-            <div className="text-[84px] sm:text-[104px] font-bold leading-none tracking-[-5px] text-[#0B1D3A] mt-1">
+            <div className="text-[64px] sm:text-[104px] font-bold leading-none tracking-[-3px] sm:tracking-[-5px] text-[#0B1D3A] mt-1">
               {currentFloor}
             </div>
           </div>
 
-          <div className="flex flex-col gap-2 w-[180px] sm:w-[210px]">
-            <div className="flex items-center gap-3 rounded-[12px] border border-[#E2E8F0] bg-[#F1F5F9] px-3 py-2">
+          <div className="flex flex-col gap-2 flex-1 max-w-[165px] sm:max-w-[210px] min-w-0">
+            <div className="flex items-center gap-2 sm:gap-3 rounded-[12px] border border-[#E2E8F0] bg-[#F1F5F9] px-2.5 sm:px-3 py-2">
               {liftDirection === 'UP' ? (
-                <ArrowUp className="h-5 w-5 text-[#0284C7] shrink-0" />
+                <ArrowUp className="h-4 w-4 sm:h-5 sm:w-5 text-[#0284C7] shrink-0" />
               ) : liftDirection === 'DOWN' ? (
-                <ArrowDown className="h-5 w-5 text-[#0284C7] shrink-0" />
+                <ArrowDown className="h-4 w-4 sm:h-5 sm:w-5 text-[#0284C7] shrink-0" />
               ) : (
-                <Minus className="h-5 w-5 text-[#64748B] shrink-0" />
+                <Minus className="h-4 w-4 sm:h-5 sm:w-5 text-[#64748B] shrink-0" />
               )}
-              <div>
-                <div className="text-[11px] font-semibold tracking-[1.4px] text-[#64748B]">
+              <div className="min-w-0">
+                <div className="text-[10px] sm:text-[11px] font-semibold tracking-[1px] sm:tracking-[1.4px] text-[#64748B]">
                   DIRECTION
                 </div>
-                <div className="text-[15px] font-semibold text-[#0B1D3A]">
+                <div className="text-[13px] sm:text-[15px] font-semibold text-[#0B1D3A] truncate">
                   {liftDirection === 'UP'
                     ? 'Going up'
                     : liftDirection === 'DOWN'
@@ -245,17 +245,17 @@ export default function CarPanel() {
               </div>
             </div>
 
-            <div className="flex items-center gap-3 rounded-[12px] border border-[#E2E8F0] bg-[#F1F5F9] px-3 py-2">
+            <div className="flex items-center gap-2 sm:gap-3 rounded-[12px] border border-[#E2E8F0] bg-[#F1F5F9] px-2.5 sm:px-3 py-2">
               {doorStatus === 'Closed' || doorStatus === 'Closing' ? (
-                <DoorCloseGlyph className="h-5 w-5 text-[#0284C7] shrink-0" />
+                <DoorCloseGlyph className="h-4 w-4 sm:h-5 sm:w-5 text-[#0284C7] shrink-0" />
               ) : (
-                <DoorOpenGlyph className="h-5 w-5 text-[#059669] shrink-0" />
+                <DoorOpenGlyph className="h-4 w-4 sm:h-5 sm:w-5 text-[#059669] shrink-0" />
               )}
-              <div>
-                <div className="text-[11px] font-semibold tracking-[1.4px] text-[#64748B]">
+              <div className="min-w-0">
+                <div className="text-[10px] sm:text-[11px] font-semibold tracking-[1px] sm:tracking-[1.4px] text-[#64748B]">
                   DOORS
                 </div>
-                <div className="text-[15px] font-semibold text-[#0B1D3A]">{doorStatus}</div>
+                <div className="text-[13px] sm:text-[15px] font-semibold text-[#0B1D3A] truncate">{doorStatus}</div>
               </div>
             </div>
           </div>
@@ -265,30 +265,30 @@ export default function CarPanel() {
 
         {/* Dynamic Status Message Banner */}
         <div
-          className={`flex items-center justify-between gap-3 rounded-[12px] border px-3.5 py-2.5 ${
+          className={`flex items-center justify-between gap-2.5 rounded-[12px] border px-3 py-2.5 ${
             bannerDanger
               ? 'border-[#FCA5A5] bg-[#FEF2F2]'
               : 'border-[#BAE6FD] bg-[#E0F2FE]/70'
           }`}
         >
-          <div className="flex items-center gap-3 min-w-0">
+          <div className="flex items-center gap-2.5 min-w-0">
             {bannerDanger ? (
-              <AlertTriangle className="h-5 w-5 shrink-0 text-[#DC2626]" />
+              <AlertTriangle className="h-4 w-4 sm:h-5 sm:w-5 shrink-0 text-[#DC2626]" />
             ) : orderedStops.length > 0 ? (
-              <Check className="h-5 w-5 shrink-0 text-[#0284C7]" />
+              <Check className="h-4 w-4 sm:h-5 sm:w-5 shrink-0 text-[#0284C7]" />
             ) : (
-              <DoorOpenGlyph className="h-5 w-5 shrink-0 text-[#0284C7]" />
+              <DoorOpenGlyph className="h-4 w-4 sm:h-5 sm:w-5 shrink-0 text-[#0284C7]" />
             )}
             <div className="min-w-0">
               <div
-                className={`text-[15px] sm:text-[16px] font-semibold truncate ${
+                className={`text-[13px] sm:text-[16px] font-semibold leading-snug ${
                   bannerDanger ? 'text-[#991B1B]' : 'text-[#0B1D3A]'
                 }`}
               >
                 {bannerTitle}
               </div>
               <div
-                className={`text-[13px] truncate ${
+                className={`text-[11px] sm:text-[13px] leading-snug ${
                   bannerDanger ? 'text-[#B91C1C]' : 'text-[#475569]'
                 }`}
               >
@@ -300,25 +300,25 @@ export default function CarPanel() {
           {bannerRightTop && (
             <div className="text-right shrink-0">
               <div
-                className={`text-[10px] font-bold tracking-[1.4px] ${
+                className={`text-[9px] sm:text-[10px] font-bold tracking-[1.2px] ${
                   bannerDanger ? 'text-[#DC2626]' : 'text-[#0369A1]'
                 }`}
               >
                 {bannerRightTop}
               </div>
-              <div className="text-[14px] font-bold text-[#0B1D3A]">{bannerRightBottom}</div>
+              <div className="text-[12px] sm:text-[14px] font-bold text-[#0B1D3A]">{bannerRightBottom}</div>
             </div>
           )}
         </div>
 
         {/* Capacity Load Meter */}
-        <div className="rounded-[12px] border border-[#E2E8F0] bg-[#F1F5F9] px-3 py-2.5 flex flex-col gap-2">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[12px]">
-            <span className="font-semibold tracking-[1.2px] text-[#64748B]">
-              LOAD · {MAX_PERSONS} PERSONS / {MAX_WEIGHT_KG} KG
+        <div className="rounded-[12px] border border-[#E2E8F0] bg-[#F1F5F9] px-2.5 sm:px-3 py-2 flex flex-col gap-1.5">
+          <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px] sm:text-[12px]">
+            <span className="font-semibold tracking-[1px] text-[#64748B]">
+              LOAD · {MAX_PERSONS}/{MAX_WEIGHT_KG}KG
             </span>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => adjustPassengers(-1)}
@@ -329,11 +329,11 @@ export default function CarPanel() {
                 <Minus className="h-3 w-3" />
               </button>
               <span
-                className={`text-[13px] font-semibold ${
+                className={`text-[12px] sm:text-[13px] font-semibold ${
                   isOverloaded ? 'text-[#DC2626]' : 'text-[#0B1D3A]'
                 }`}
               >
-                {passengerCount} {passengerCount === 1 ? 'person' : 'persons'} · {loadPercentage}%
+                {passengerCount} pax · {loadPercentage}%
               </span>
               <button
                 type="button"
@@ -347,11 +347,11 @@ export default function CarPanel() {
             </div>
 
             <span
-              className={`font-bold tracking-[1.4px] ${
+              className={`font-bold tracking-[1px] ${
                 isOverloaded ? 'text-[#DC2626]' : 'text-[#059669]'
               }`}
             >
-              {isOverloaded ? 'BUZZER ACTIVE' : 'NORMAL'}
+              {isOverloaded ? 'BUZZER' : 'NORMAL'}
             </span>
           </div>
 
@@ -367,13 +367,13 @@ export default function CarPanel() {
       </section>
 
       {/* Floor Selector (3 x 4 Grid) */}
-      <section className="flex flex-col gap-2.5">
+      <section className="flex flex-col gap-2">
         <div className="flex items-center justify-between">
-          <h2 className="text-[20px] sm:text-[22px] font-bold tracking-[-0.4px] text-[#0B1D3A]">
+          <h2 className="text-[18px] sm:text-[22px] font-bold tracking-[-0.4px] text-[#0B1D3A]">
             Select a floor
           </h2>
           <span
-            className={`text-[12px] font-bold tracking-[1.4px] ${
+            className={`text-[10px] sm:text-[12px] font-bold tracking-[1.2px] sm:tracking-[1.4px] ${
               isOverloaded ? 'text-[#DC2626]' : 'text-[#0284C7]'
             }`}
           >
@@ -381,9 +381,9 @@ export default function CarPanel() {
           </span>
         </div>
 
-        <div className="flex flex-col gap-2.5">
+        <div className="flex flex-col gap-2 sm:gap-2.5">
           {KEYPAD_ROWS.map((row, rIdx) => (
-            <div key={rIdx} className="grid grid-cols-4 gap-2.5 sm:gap-3">
+            <div key={rIdx} className="grid grid-cols-4 gap-2 sm:gap-3">
               {row.map((code) => {
                 const landing = getLanding(code);
                 const isCurrent = code === currentFloor;
@@ -399,7 +399,7 @@ export default function CarPanel() {
                     onClick={() => toggleFloor(code)}
                     aria-pressed={isQueued}
                     aria-label={`Floor ${code}${isCurrent ? ' (Current floor)' : ''}${isQueued ? ' (Selected)' : ''}`}
-                    className={`flex h-[78px] sm:h-[86px] items-center justify-between rounded-[16px] border px-3 sm:px-4 text-left shadow-[0_6px_14px_rgba(11,29,58,0.06)] transition active:scale-[0.97] ${
+                    className={`flex h-[64px] sm:h-[86px] items-center justify-between rounded-[14px] sm:rounded-[16px] border px-2 sm:px-4 text-left shadow-[0_6px_14px_rgba(11,29,58,0.06)] transition active:scale-[0.97] ${
                       disabled
                         ? 'border-[#E2E8F0] bg-[#F1F5F9] text-[#94A3B8] cursor-not-allowed'
                         : isQueued
@@ -409,29 +409,29 @@ export default function CarPanel() {
                             : 'border-[#E2E8F0] bg-white text-[#0B1D3A] hover:border-[#0284C7]'
                     }`}
                   >
-                    <div className="flex flex-col gap-1.5">
-                      <span className="text-[28px] sm:text-[34px] font-bold leading-none tracking-[-1px]">
+                    <div className="flex flex-col gap-1">
+                      <span className="text-[22px] sm:text-[34px] font-bold leading-none tracking-[-1px]">
                         {code}
                       </span>
                       <BrailleDots pattern={landing.braille} active={isQueued} />
                     </div>
 
-                    <div className="flex flex-col items-end justify-center">
+                    <div className="flex flex-col items-end justify-center shrink-0">
                       {disabled ? (
-                        <Lock className="h-3.5 w-3.5 text-[#94A3B8]" />
+                        <Lock className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-[#94A3B8]" />
                       ) : isQueued ? (
                         <div className="flex flex-col items-center">
-                          <Check className="h-4 w-4 text-[#38BDF8]" strokeWidth={2.8} />
+                          <Check className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#38BDF8]" strokeWidth={2.8} />
                           {queueOrder >= 0 && (
-                            <span className="text-[10px] font-bold text-[#7DD3FC]">
+                            <span className="text-[9px] sm:text-[10px] font-bold text-[#7DD3FC]">
                               #{queueOrder + 1}
                             </span>
                           )}
                         </div>
                       ) : isCurrent ? (
-                        <span className="h-2.5 w-2.5 rounded-full bg-[#0284C7]" title="Current floor" />
+                        <span className="h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full bg-[#0284C7]" title="Current floor" />
                       ) : (
-                        <Minus className="h-3.5 w-3.5 text-[#94A3B8]" />
+                        <Minus className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-[#94A3B8]" />
                       )}
                     </div>
                   </button>
@@ -441,7 +441,7 @@ export default function CarPanel() {
           ))}
         </div>
 
-        <p className="text-[13px] font-medium text-[#64748B]">
+        <p className="text-[11px] sm:text-[13px] font-medium text-[#64748B]">
           {isOverloaded
             ? 'Floor selection resumes when the load is safe.'
             : selectedFloors.length > 0
@@ -451,33 +451,33 @@ export default function CarPanel() {
       </section>
 
       {/* Door Controls */}
-      <section className="flex flex-col gap-2.5">
+      <section className="flex flex-col gap-2">
         <div className="flex items-center justify-between">
-          <h2 className="text-[20px] sm:text-[22px] font-bold tracking-[-0.4px] text-[#0B1D3A]">
+          <h2 className="text-[18px] sm:text-[22px] font-bold tracking-[-0.4px] text-[#0B1D3A]">
             Door controls
           </h2>
-          <span className="text-[12px] font-semibold tracking-[1.4px] text-[#64748B]">
+          <span className="text-[10px] sm:text-[12px] font-semibold tracking-[1.2px] sm:tracking-[1.4px] text-[#64748B]">
             OPEN / CLOSE
           </span>
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
           <button
             type="button"
             onClick={openDoor}
-            className={`flex h-[76px] items-center gap-3 rounded-[16px] border px-4 text-left shadow-[0_6px_14px_rgba(11,29,58,0.06)] transition active:scale-[0.98] ${
+            className={`flex h-[68px] sm:h-[76px] items-center gap-2 sm:gap-3 rounded-[14px] sm:rounded-[16px] border px-2.5 sm:px-4 text-left shadow-[0_6px_14px_rgba(11,29,58,0.06)] transition active:scale-[0.98] ${
               doorStatus === 'Open'
                 ? 'border-[#0284C7] bg-[#E0F2FE]/60'
                 : 'border-[#E2E8F0] bg-white hover:border-[#0284C7]'
             }`}
           >
-            <DoorOpenGlyph className="h-6 w-6 shrink-0 text-[#0284C7]" />
-            <div>
-              <div className="text-[16px] sm:text-[17px] font-semibold text-[#0B1D3A]">
+            <DoorOpenGlyph className="h-5 w-5 sm:h-6 sm:w-6 shrink-0 text-[#0284C7]" />
+            <div className="min-w-0">
+              <div className="text-[14px] sm:text-[17px] font-semibold text-[#0B1D3A] leading-tight">
                 Door Open
               </div>
-              <div className="text-[13px] text-[#64748B]">
-                {isOverloaded ? 'Held open for safety' : 'Tap to keep open'}
+              <div className="text-[11px] sm:text-[13px] text-[#64748B] truncate">
+                {isOverloaded ? 'Held open' : 'Keep open'}
               </div>
             </div>
           </button>
@@ -486,17 +486,17 @@ export default function CarPanel() {
             type="button"
             disabled={isOverloaded || liftPhase === 'Moving'}
             onClick={closeDoor}
-            className={`flex h-[76px] items-center gap-3 rounded-[16px] border px-4 text-left shadow-[0_6px_14px_rgba(11,29,58,0.06)] transition active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed ${
+            className={`flex h-[68px] sm:h-[76px] items-center gap-2 sm:gap-3 rounded-[14px] sm:rounded-[16px] border px-2.5 sm:px-4 text-left shadow-[0_6px_14px_rgba(11,29,58,0.06)] transition active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed ${
               isOverloaded
                 ? 'border-[#E2E8F0] bg-[#F1F5F9] text-[#94A3B8]'
                 : 'border-[#E2E8F0] bg-white text-[#0B1D3A] hover:border-[#0284C7]'
             }`}
           >
-            <DoorCloseGlyph className="h-6 w-6 shrink-0 text-[#0B1D3A]" />
-            <div>
-              <div className="text-[16px] sm:text-[17px] font-semibold">Door Close</div>
-              <div className="text-[13px] text-[#64748B]">
-                {isOverloaded ? 'Unavailable' : 'Tap to close & go'}
+            <DoorCloseGlyph className="h-5 w-5 sm:h-6 sm:w-6 shrink-0 text-[#0B1D3A]" />
+            <div className="min-w-0">
+              <div className="text-[14px] sm:text-[17px] font-semibold leading-tight">Door Close</div>
+              <div className="text-[11px] sm:text-[13px] text-[#64748B] truncate">
+                {isOverloaded ? 'Unavailable' : 'Close & go'}
               </div>
             </div>
           </button>
@@ -504,35 +504,35 @@ export default function CarPanel() {
       </section>
 
       {/* Safety & Assistance */}
-      <section className="flex flex-col gap-2.5">
+      <section className="flex flex-col gap-2">
         <div className="flex items-center justify-between">
-          <h2 className="text-[20px] sm:text-[22px] font-bold tracking-[-0.4px] text-[#0B1D3A]">
+          <h2 className="text-[18px] sm:text-[22px] font-bold tracking-[-0.4px] text-[#0B1D3A]">
             Safety &amp; assistance
           </h2>
-          <span className="text-[12px] font-bold tracking-[1.4px] text-[#0284C7]">
-            PRIORITY CONTROLS
+          <span className="text-[10px] sm:text-[12px] font-bold tracking-[1.1px] sm:tracking-[1.4px] text-[#0284C7]">
+            PRIORITY
           </span>
         </div>
 
         <div className="h-px w-full bg-[#E2E8F0]" />
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
           <button
             type="button"
             onClick={toggleAlarm}
-            className={`flex h-[82px] items-center gap-3 rounded-[16px] border px-4 text-left shadow-[0_6px_14px_rgba(11,29,58,0.06)] transition active:scale-[0.98] ${
+            className={`flex h-[72px] sm:h-[82px] items-center gap-2 sm:gap-3 rounded-[14px] sm:rounded-[16px] border px-2.5 sm:px-4 text-left shadow-[0_6px_14px_rgba(11,29,58,0.06)] transition active:scale-[0.98] ${
               alarmActive
                 ? 'border-[#EF4444] bg-[#FEF2F2]'
                 : 'border-[#E2E8F0] bg-white hover:border-[#EF4444]'
             }`}
           >
-            <Bell className={`h-6 w-6 shrink-0 text-[#DC2626] ${alarmActive ? 'animate-bounce' : ''}`} />
-            <div>
-              <div className="text-[16px] sm:text-[17px] font-semibold text-[#0B1D3A]">
-                {alarmActive ? 'Silence Alarm' : 'Alarm'}
+            <Bell className={`h-5 w-5 sm:h-6 sm:w-6 shrink-0 text-[#DC2626] ${alarmActive ? 'animate-bounce' : ''}`} />
+            <div className="min-w-0">
+              <div className="text-[13px] sm:text-[17px] font-semibold text-[#0B1D3A] leading-tight">
+                {alarmActive ? 'Silence' : 'Alarm'}
               </div>
-              <div className="text-[13px] text-[#64748B]">
-                {alarmActive ? 'Alarm sounding' : 'Sound local alarm'}
+              <div className="text-[11px] sm:text-[13px] text-[#64748B] truncate">
+                {alarmActive ? 'Sounding' : 'Local alarm'}
               </div>
             </div>
           </button>
@@ -545,10 +545,10 @@ export default function CarPanel() {
               onMouseLeave={cancelEmergencyHold}
               onTouchStart={startEmergencyHold}
               onTouchEnd={cancelEmergencyHold}
-              className="flex h-[82px] items-center gap-3 rounded-[16px] border border-[#FCA5A5] bg-[#FEF2F2] px-4 text-left shadow-[0_6px_14px_rgba(220,38,38,0.08)] transition hover:bg-[#FEE2E2] select-none"
+              className="flex h-[72px] sm:h-[82px] items-center gap-2 sm:gap-3 rounded-[14px] sm:rounded-[16px] border border-[#FCA5A5] bg-[#FEF2F2] px-2.5 sm:px-4 text-left shadow-[0_6px_14px_rgba(220,38,38,0.08)] transition hover:bg-[#FEE2E2] select-none"
             >
-              <div className="relative flex h-12 w-12 shrink-0 items-center justify-center">
-                <svg className="h-12 w-12 -rotate-90" viewBox="0 0 50 50">
+              <div className="relative flex h-9 w-9 sm:h-12 sm:w-12 shrink-0 items-center justify-center">
+                <svg className="h-9 w-9 sm:h-12 sm:w-12 -rotate-90" viewBox="0 0 50 50">
                   <circle
                     cx="25"
                     cy="25"
@@ -569,14 +569,14 @@ export default function CarPanel() {
                     strokeDashoffset={ringOffset}
                   />
                 </svg>
-                <Phone className="absolute h-4 w-4 text-[#DC2626]" />
+                <Phone className="absolute h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#DC2626]" />
               </div>
-              <div>
-                <div className="text-[15px] sm:text-[17px] font-semibold text-[#991B1B] leading-tight">
-                  Emergency Call
+              <div className="min-w-0">
+                <div className="text-[13px] sm:text-[17px] font-semibold text-[#991B1B] leading-tight">
+                  SOS Call
                 </div>
-                <div className="text-[12px] sm:text-[13px] text-[#B91C1C] mt-0.5">
-                  {holdProgress > 0 ? 'Keep holding...' : 'Hold 2 seconds'}
+                <div className="text-[10px] sm:text-[13px] text-[#B91C1C] mt-0.5 truncate">
+                  {holdProgress > 0 ? 'Holding...' : 'Hold 2s'}
                 </div>
               </div>
             </button>
@@ -584,15 +584,15 @@ export default function CarPanel() {
             <button
               type="button"
               onClick={endEmergencyCall}
-              className="flex h-[82px] items-center gap-3 rounded-[16px] border border-[#DC2626] bg-[#DC2626] px-4 text-left shadow-[0_8px_16px_rgba(220,38,38,0.25)] transition"
+              className="flex h-[72px] sm:h-[82px] items-center gap-2 sm:gap-3 rounded-[14px] sm:rounded-[16px] border border-[#DC2626] bg-[#DC2626] px-2.5 sm:px-4 text-left shadow-[0_8px_16px_rgba(220,38,38,0.25)] transition"
             >
-              <Phone className="h-6 w-6 shrink-0 text-white animate-pulse" />
-              <div>
-                <div className="text-[15px] font-semibold text-white">
-                  {emergencyState === 'connecting' ? 'Connecting...' : 'End Emergency Call'}
+              <Phone className="h-5 w-5 sm:h-6 sm:w-6 shrink-0 text-white animate-pulse" />
+              <div className="min-w-0">
+                <div className="text-[13px] sm:text-[15px] font-semibold text-white leading-tight truncate">
+                  {emergencyState === 'connecting' ? 'Connecting...' : 'End Call'}
                 </div>
-                <div className="text-[12px] text-red-100">
-                  {emergencyState === 'connected' ? 'Security Desk Live' : 'Please wait'}
+                <div className="text-[10px] sm:text-[12px] text-red-100 truncate">
+                  {emergencyState === 'connected' ? 'Security Live' : 'Wait...'}
                 </div>
               </div>
             </button>
@@ -601,24 +601,24 @@ export default function CarPanel() {
       </section>
 
       {/* Access Footer */}
-      <footer className="flex items-center justify-between pt-1">
+      <footer className="flex flex-wrap items-center justify-between gap-2 pt-1">
         <button
           type="button"
           onClick={() => setVoiceEnabled((v) => !v)}
-          className="flex items-center gap-2 text-[13px] sm:text-[14px] font-medium text-[#475569] hover:text-[#0B1D3A] transition"
+          className="flex items-center gap-1.5 sm:gap-2 text-[12px] sm:text-[14px] font-medium text-[#475569] hover:text-[#0B1D3A] transition"
         >
           <VoiceWaveGlyph
-            className={`h-5 w-5 ${voiceEnabled ? 'text-[#0284C7]' : 'text-[#94A3B8]'}`}
+            className={`h-4 w-4 sm:h-5 sm:w-5 shrink-0 ${voiceEnabled ? 'text-[#0284C7]' : 'text-[#94A3B8]'}`}
           />
-          <span>{voiceEnabled ? 'Voice announcements on' : 'Voice announcements off'}</span>
+          <span>{voiceEnabled ? 'Voice on' : 'Voice off'}</span>
         </button>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={toggleOutOfService}
             title="Toggle Out of Service / Maintenance simulation"
-            className={`flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-semibold border transition ${
+            className={`flex items-center gap-1 rounded-lg px-2 py-1 text-[10px] sm:text-[11px] font-semibold border transition ${
               outOfService
                 ? 'border-[#FCA5A5] bg-[#FEF2F2] text-[#DC2626]'
                 : 'border-[#CBD5E1] bg-white text-[#475569] hover:text-[#0B1D3A]'
@@ -627,7 +627,7 @@ export default function CarPanel() {
             <Wrench className="h-3 w-3" />
             <span>{outOfService ? 'Resume' : 'Service'}</span>
           </button>
-          <span className="text-[12px] font-semibold tracking-[1.4px] text-[#64748B]">
+          <span className="text-[10px] sm:text-[12px] font-semibold tracking-[1px] sm:tracking-[1.4px] text-[#64748B]">
             B1–10 / ATRIUM
           </span>
         </div>

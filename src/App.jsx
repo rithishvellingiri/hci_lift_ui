@@ -7,7 +7,7 @@ function AtriumElevatorShell() {
   const { viewMode } = useLift();
 
   return (
-    <main className="min-h-screen w-full px-3 py-6 sm:px-6 flex items-center justify-center">
+    <main className="min-h-screen w-full p-0 sm:px-6 sm:py-6 flex items-stretch sm:items-center justify-center">
       {viewMode === 'hall' ? <HallPanel /> : <CarPanel />}
     </main>
   );
