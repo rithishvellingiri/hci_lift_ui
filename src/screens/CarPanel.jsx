@@ -170,11 +170,11 @@ export default function CarPanel() {
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          <div className="hidden xs:block text-right">
-            <div className="text-[10px] sm:text-[11px] font-semibold leading-4 tracking-[1.2px] text-[#64748B]">
-              LIFT
+          <div className="hidden sm:block text-right">
+            <div className="text-[11px] font-semibold leading-4 tracking-[1.2px] text-[#64748B]">
+              PASSENGER LIFT
             </div>
-            <div className="text-[13px] sm:text-[15px] font-semibold leading-5 text-[#0B1D3A]">Lift 01</div>
+            <div className="text-[15px] font-semibold leading-5 text-[#0B1D3A]">Lift 01</div>
           </div>
 
           {isOverloaded ? (
@@ -399,7 +399,7 @@ export default function CarPanel() {
                     onClick={() => toggleFloor(code)}
                     aria-pressed={isQueued}
                     aria-label={`Floor ${code}${isCurrent ? ' (Current floor)' : ''}${isQueued ? ' (Selected)' : ''}`}
-                    className={`flex h-[64px] sm:h-[86px] items-center justify-between rounded-[14px] sm:rounded-[16px] border px-2 sm:px-4 text-left shadow-[0_6px_14px_rgba(11,29,58,0.06)] transition active:scale-[0.97] ${
+                    className={`flex min-h-[64px] sm:min-h-[82px] items-center justify-between rounded-[14px] sm:rounded-[16px] border px-2 sm:px-3.5 py-2 text-left shadow-[0_6px_14px_rgba(11,29,58,0.06)] transition active:scale-[0.97] ${
                       disabled
                         ? 'border-[#E2E8F0] bg-[#F1F5F9] text-[#94A3B8] cursor-not-allowed'
                         : isQueued
@@ -465,7 +465,7 @@ export default function CarPanel() {
           <button
             type="button"
             onClick={openDoor}
-            className={`flex h-[68px] sm:h-[76px] items-center gap-2 sm:gap-3 rounded-[14px] sm:rounded-[16px] border px-2.5 sm:px-4 text-left shadow-[0_6px_14px_rgba(11,29,58,0.06)] transition active:scale-[0.98] ${
+            className={`flex min-h-[68px] sm:min-h-[76px] items-center gap-2 sm:gap-3 rounded-[14px] sm:rounded-[16px] border px-2.5 sm:px-4 py-2.5 text-left shadow-[0_6px_14px_rgba(11,29,58,0.06)] transition active:scale-[0.98] ${
               doorStatus === 'Open'
                 ? 'border-[#0284C7] bg-[#E0F2FE]/60'
                 : 'border-[#E2E8F0] bg-white hover:border-[#0284C7]'
@@ -473,10 +473,10 @@ export default function CarPanel() {
           >
             <DoorOpenGlyph className="h-5 w-5 sm:h-6 sm:w-6 shrink-0 text-[#0284C7]" />
             <div className="min-w-0">
-              <div className="text-[14px] sm:text-[17px] font-semibold text-[#0B1D3A] leading-tight">
+              <div className="text-[13px] sm:text-[17px] font-semibold text-[#0B1D3A] leading-tight">
                 Door Open
               </div>
-              <div className="text-[11px] sm:text-[13px] text-[#64748B] truncate">
+              <div className="text-[11px] sm:text-[13px] text-[#64748B] leading-tight mt-0.5">
                 {isOverloaded ? 'Held open' : 'Keep open'}
               </div>
             </div>
@@ -486,7 +486,7 @@ export default function CarPanel() {
             type="button"
             disabled={isOverloaded || liftPhase === 'Moving'}
             onClick={closeDoor}
-            className={`flex h-[68px] sm:h-[76px] items-center gap-2 sm:gap-3 rounded-[14px] sm:rounded-[16px] border px-2.5 sm:px-4 text-left shadow-[0_6px_14px_rgba(11,29,58,0.06)] transition active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed ${
+            className={`flex min-h-[68px] sm:min-h-[76px] items-center gap-2 sm:gap-3 rounded-[14px] sm:rounded-[16px] border px-2.5 sm:px-4 py-2.5 text-left shadow-[0_6px_14px_rgba(11,29,58,0.06)] transition active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed ${
               isOverloaded
                 ? 'border-[#E2E8F0] bg-[#F1F5F9] text-[#94A3B8]'
                 : 'border-[#E2E8F0] bg-white text-[#0B1D3A] hover:border-[#0284C7]'
@@ -494,8 +494,8 @@ export default function CarPanel() {
           >
             <DoorCloseGlyph className="h-5 w-5 sm:h-6 sm:w-6 shrink-0 text-[#0B1D3A]" />
             <div className="min-w-0">
-              <div className="text-[14px] sm:text-[17px] font-semibold leading-tight">Door Close</div>
-              <div className="text-[11px] sm:text-[13px] text-[#64748B] truncate">
+              <div className="text-[13px] sm:text-[17px] font-semibold leading-tight">Door Close</div>
+              <div className="text-[11px] sm:text-[13px] text-[#64748B] leading-tight mt-0.5">
                 {isOverloaded ? 'Unavailable' : 'Close & go'}
               </div>
             </div>
@@ -520,7 +520,7 @@ export default function CarPanel() {
           <button
             type="button"
             onClick={toggleAlarm}
-            className={`flex h-[72px] sm:h-[82px] items-center gap-2 sm:gap-3 rounded-[14px] sm:rounded-[16px] border px-2.5 sm:px-4 text-left shadow-[0_6px_14px_rgba(11,29,58,0.06)] transition active:scale-[0.98] ${
+            className={`flex min-h-[72px] sm:min-h-[82px] items-center gap-2 sm:gap-3 rounded-[14px] sm:rounded-[16px] border px-2.5 sm:px-4 py-2.5 text-left shadow-[0_6px_14px_rgba(11,29,58,0.06)] transition active:scale-[0.98] ${
               alarmActive
                 ? 'border-[#EF4444] bg-[#FEF2F2]'
                 : 'border-[#E2E8F0] bg-white hover:border-[#EF4444]'
@@ -531,7 +531,7 @@ export default function CarPanel() {
               <div className="text-[13px] sm:text-[17px] font-semibold text-[#0B1D3A] leading-tight">
                 {alarmActive ? 'Silence' : 'Alarm'}
               </div>
-              <div className="text-[11px] sm:text-[13px] text-[#64748B] truncate">
+              <div className="text-[11px] sm:text-[13px] text-[#64748B] leading-tight mt-0.5">
                 {alarmActive ? 'Sounding' : 'Local alarm'}
               </div>
             </div>
@@ -545,7 +545,7 @@ export default function CarPanel() {
               onMouseLeave={cancelEmergencyHold}
               onTouchStart={startEmergencyHold}
               onTouchEnd={cancelEmergencyHold}
-              className="flex h-[72px] sm:h-[82px] items-center gap-2 sm:gap-3 rounded-[14px] sm:rounded-[16px] border border-[#FCA5A5] bg-[#FEF2F2] px-2.5 sm:px-4 text-left shadow-[0_6px_14px_rgba(220,38,38,0.08)] transition hover:bg-[#FEE2E2] select-none"
+              className="flex min-h-[72px] sm:min-h-[82px] items-center gap-2 sm:gap-3 rounded-[14px] sm:rounded-[16px] border border-[#FCA5A5] bg-[#FEF2F2] px-2.5 sm:px-4 py-2.5 text-left shadow-[0_6px_14px_rgba(220,38,38,0.08)] transition hover:bg-[#FEE2E2] select-none"
             >
               <div className="relative flex h-9 w-9 sm:h-12 sm:w-12 shrink-0 items-center justify-center">
                 <svg className="h-9 w-9 sm:h-12 sm:w-12 -rotate-90" viewBox="0 0 50 50">
@@ -575,7 +575,7 @@ export default function CarPanel() {
                 <div className="text-[13px] sm:text-[17px] font-semibold text-[#991B1B] leading-tight">
                   SOS Call
                 </div>
-                <div className="text-[10px] sm:text-[13px] text-[#B91C1C] mt-0.5 truncate">
+                <div className="text-[10px] sm:text-[13px] text-[#B91C1C] mt-0.5 leading-tight">
                   {holdProgress > 0 ? 'Holding...' : 'Hold 2s'}
                 </div>
               </div>
@@ -584,14 +584,14 @@ export default function CarPanel() {
             <button
               type="button"
               onClick={endEmergencyCall}
-              className="flex h-[72px] sm:h-[82px] items-center gap-2 sm:gap-3 rounded-[14px] sm:rounded-[16px] border border-[#DC2626] bg-[#DC2626] px-2.5 sm:px-4 text-left shadow-[0_8px_16px_rgba(220,38,38,0.25)] transition"
+              className="flex min-h-[72px] sm:min-h-[82px] items-center gap-2 sm:gap-3 rounded-[14px] sm:rounded-[16px] border border-[#DC2626] bg-[#DC2626] px-2.5 sm:px-4 py-2.5 text-left shadow-[0_8px_16px_rgba(220,38,38,0.25)] transition"
             >
               <Phone className="h-5 w-5 sm:h-6 sm:w-6 shrink-0 text-white animate-pulse" />
               <div className="min-w-0">
-                <div className="text-[13px] sm:text-[15px] font-semibold text-white leading-tight truncate">
+                <div className="text-[13px] sm:text-[15px] font-semibold text-white leading-tight">
                   {emergencyState === 'connecting' ? 'Connecting...' : 'End Call'}
                 </div>
-                <div className="text-[10px] sm:text-[12px] text-red-100 truncate">
+                <div className="text-[10px] sm:text-[12px] text-red-100 leading-tight mt-0.5">
                   {emergencyState === 'connected' ? 'Security Live' : 'Wait...'}
                 </div>
               </div>
